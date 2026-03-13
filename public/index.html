@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Society Control Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="topbar">
+      <div>
+        <h1>Society Desk</h1>
+        <p class="sub">Simple daily operations for your society office</p>
+      </div>
+      <div class="auth-actions">
+        <span id="sessionUser" class="chip muted">Not signed in</span>
+        <button id="signOutBtn" class="btn ghost" type="button">
+          Sign out
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="guide card">
+        <h2>Quick steps</h2>
+        <p class="hint">
+          Use these in order for Signature Park: add/update records and refresh.
+        </p>
+        <div class="step-nav" id="stepNav">
+          <button class="step-btn active" data-step="home" type="button">
+            1. Home
+          </button>
+          <button class="step-btn" data-step="residents" type="button">
+            2. Residents
+          </button>
+          <button class="step-btn" data-step="staff" type="button">
+            3. Staff
+          </button>
+          <button class="step-btn" data-step="visitors" type="button">
+            4. Visitors
+          </button>
+          <button class="step-btn" data-step="amenities" type="button">
+            5. Amenities
+          </button>
+        </div>
+      </section>
+
+      <section class="panel card active" data-panel="home">
+        <h2>Today at a glance</h2>
+        <p class="hint">
+          Quick summary for Signature Park front desk and office staff.
+        </p>
+        <div class="summary-grid">
+          <article class="summary-tile">
+            <p class="tile-label">Total residents</p>
+            <p id="sumResidents" class="tile-value">-</p>
+          </article>
+          <article class="summary-tile">
+            <p class="tile-label">Total staff</p>
+            <p id="sumStaff" class="tile-value">-</p>
+          </article>
+          <article class="summary-tile">
+            <p class="tile-label">Visitors today</p>
+            <p id="sumVisitorsToday" class="tile-value">-</p>
+          </article>
+          <article class="summary-tile">
+            <p class="tile-label">Amenities listed</p>
+            <p id="sumAmenities" class="tile-value">-</p>
+          </article>
+        </div>
+        <div class="inline-actions">
+          <button id="refreshSummaryBtn" class="btn" type="button">
+            Refresh summary
+          </button>
+        </div>
+        <p class="hint">Society is fixed to: Signature Park.</p>
+      </section>
+
+      <section class="panel card" data-panel="residents">
+        <h2>Residents</h2>
+        <p class="hint">
+          Add one resident at a time, then refresh the list below.
+        </p>
+        <div class="form-grid cols-3">
+          <label
+            >Flat number<input id="rHouseNo" type="text" placeholder="H2"
+          /></label>
+          <label
+            >Block<input id="rBlockNo" type="text" placeholder="B1"
+          /></label>
+          <label
+            >Name<input id="rOwnerName" type="text" placeholder="Alice"
+          /></label>
+          <label
+            >Phone<input id="rContact" type="text" placeholder="9876543210"
+          /></label>
+          <label
+            >Email<input
+              id="rEmail"
+              type="email"
+              placeholder="alice@example.com"
+          /></label>
+          <label
+            >Resident type
+            <select id="rType">
+              <option>Owner</option>
+              <option>Tenant</option>
+            </select>
+          </label>
+          <label
+            >Monthly maintenance<input id="rMaint" type="number" value="2000"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="addResidentBtn" class="btn" type="button">
+            Save resident
+          </button>
+          <button id="loadResidentsBtn" class="btn ghost" type="button">
+            Refresh resident list
+          </button>
+        </div>
+        <div class="inline-actions">
+          <input
+            id="searchResidents"
+            type="text"
+            placeholder="Search in residents table"
+          />
+        </div>
+        <div class="table-wrap"><table id="residentsTable"></table></div>
+      </section>
+
+      <section class="panel card" data-panel="staff">
+        <h2>Staff</h2>
+        <p class="hint">
+          First save a job role, then add a staff member using that role code.
+        </p>
+        <div class="form-grid cols-3">
+          <label
+            >Job code<input id="roleId" type="text" placeholder="R3"
+          /></label>
+          <label
+            >Job name<input id="roleName" type="text" placeholder="Manager"
+          /></label>
+          <label
+            >Monthly salary<input id="roleSalary" type="number" value="12000"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="saveRoleBtn" class="btn" type="button">
+            Save job role
+          </button>
+        </div>
+
+        <div class="form-grid cols-3 top-gap">
+          <label
+            >Staff code<input id="sStaffId" type="text" placeholder="S2"
+          /></label>
+          <label
+            >Phone<input id="sContact" type="text" placeholder="9000011111"
+          /></label>
+          <label
+            >Address<input id="sAddress" type="text" placeholder="Main Gate"
+          /></label>
+          <label
+            >Job code<input id="sRoleId" type="text" placeholder="R1"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="addStaffBtn" class="btn" type="button">
+            Save staff member
+          </button>
+          <button id="loadStaffBtn" class="btn ghost" type="button">
+            Refresh staff list
+          </button>
+        </div>
+        <div class="inline-actions">
+          <input
+            id="searchStaff"
+            type="text"
+            placeholder="Search in staff table"
+          />
+        </div>
+        <div class="table-wrap"><table id="staffTable"></table></div>
+      </section>
+
+      <section class="panel card" data-panel="visitors">
+        <h2>Visitors</h2>
+        <p class="hint">Add visitor entries and view today's visitors.</p>
+        <div class="form-grid cols-3">
+          <label
+            >Visitor code<input id="vId" type="text" placeholder="V2"
+          /></label>
+          <label
+            >Name<input id="vName" type="text" placeholder="Rohit"
+          /></label>
+          <label
+            >Phone<input id="vContact" type="text" placeholder="9988776655"
+          /></label>
+          <label
+            >Visiting flat<input id="vHouse" type="text" placeholder="H1"
+          /></label>
+          <label
+            >Arrival time<input id="vArrival" type="datetime-local"
+          /></label>
+          <label
+            >Departure time<input id="vDeparture" type="datetime-local"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="addVisitorBtn" class="btn" type="button">
+            Add visitor entry
+          </button>
+          <button id="loadVisitorsBtn" class="btn ghost" type="button">
+            Refresh today list
+          </button>
+        </div>
+        <div class="inline-actions">
+          <input
+            id="searchVisitors"
+            type="text"
+            placeholder="Search in visitors table"
+          />
+        </div>
+        <div class="table-wrap"><table id="visitorsTable"></table></div>
+      </section>
+
+      <section class="panel card" data-panel="amenities">
+        <h2>Amenities</h2>
+        <p class="hint">
+          Create amenity type and amenity, then link residents who use it.
+        </p>
+        <div class="form-grid cols-3">
+          <label
+            >Type code<input id="atId" type="text" placeholder="AT3"
+          /></label>
+          <label
+            >Type name<input id="atName" type="text" placeholder="Tennis Court"
+          /></label>
+          <label
+            >Monthly charge<input id="atCharge" type="number" value="400"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="saveAmenityTypeBtn" class="btn" type="button">
+            Save amenity type
+          </button>
+        </div>
+
+        <div class="form-grid cols-3 top-gap">
+          <label
+            >Amenity code<input id="aCode" type="text" placeholder="A2"
+          /></label>
+          <label
+            >Time window<input
+              id="aTimings"
+              type="text"
+              placeholder="07:00-21:00"
+          /></label>
+          <label
+            >Type code<input id="aTypeId" type="text" placeholder="AT3"
+          /></label>
+          <label
+            >Resident flat<input id="aHouseNo" type="text" placeholder="H1"
+          /></label>
+        </div>
+        <div class="inline-actions">
+          <button id="saveAmenityBtn" class="btn" type="button">
+            Save amenity
+          </button>
+          <button id="mapAmenityBtn" class="btn" type="button">
+            Link resident to amenity
+          </button>
+          <button id="loadAmenitiesBtn" class="btn ghost" type="button">
+            Refresh amenity list
+          </button>
+        </div>
+        <div class="inline-actions">
+          <input
+            id="searchAmenities"
+            type="text"
+            placeholder="Search in amenities table"
+          />
+        </div>
+        <div class="table-wrap"><table id="amenitiesTable"></table></div>
+      </section>
+    </main>
+
+    <aside id="toast" class="toast"></aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
