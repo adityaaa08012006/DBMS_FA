@@ -292,6 +292,26 @@
       </section>
     </main>
 
+    <div id="confirmModal" class="modal-backdrop hidden" aria-hidden="true">
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmTitle"
+      >
+        <h3 id="confirmTitle">Confirm deletion</h3>
+        <p id="confirmMessage" class="hint">Are you sure?</p>
+        <div class="inline-actions">
+          <button id="confirmCancelBtn" class="btn ghost" type="button">
+            Cancel
+          </button>
+          <button id="confirmOkBtn" class="btn danger" type="button">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
     <aside id="toast" class="toast"></aside>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

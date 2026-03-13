@@ -44,6 +44,7 @@ let residentsRows = [];
 let staffRows = [];
 let visitorsRows = [];
 let amenitiesRows = [];
+let confirmResolver = null;
 
 function toast(message, isError = false) {
   toastEl.textContent = message;
@@ -104,6 +105,29 @@ function formatDateTime(value) {
     minute: "2-digit",
     hour12: true,
   });
+}
+
+function askConfirm(message) {
+  return new Promise((resolve) => {
+    const modal = el("confirmModal");
+    const text = el("confirmMessage");
+    text.textContent = message;
+
+    confirmResolver = resolve;
+    modal.classList.remove("hidden");
+    modal.setAttribute("aria-hidden", "false");
+  });
+}
+
+function closeConfirm(result) {
+  const modal = el("confirmModal");
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+
+  if (confirmResolver) {
+    confirmResolver(result);
+    confirmResolver = null;
+  }
 }
 
 function filterRows(rows, query) {
@@ -418,7 +442,7 @@ async function handleRowDelete(type, id) {
   if (!type || !id) return;
 
   if (type === "resident") {
-    const confirmed = window.confirm(
+    const confirmed = await askConfirm(
       `Delete resident ${id}? This will also delete all linked visitor records for this flat.`
     );
     if (!confirmed) return;
@@ -427,21 +451,21 @@ async function handleRowDelete(type, id) {
   }
 
   if (type === "staff") {
-    const confirmed = window.confirm(`Delete staff member ${id}?`);
+    const confirmed = await askConfirm(`Delete staff member ${id}?`);
     if (!confirmed) return;
     await deleteStaffById(id);
     return;
   }
 
   if (type === "visitor") {
-    const confirmed = window.confirm(`Delete visitor entry ${id}?`);
+    const confirmed = await askConfirm(`Delete visitor entry ${id}?`);
     if (!confirmed) return;
     await deleteVisitorById(id);
     return;
   }
 
   if (type === "amenity") {
-    const confirmed = window.confirm(`Delete amenity ${id}?`);
+    const confirmed = await askConfirm(`Delete amenity ${id}?`);
     if (!confirmed) return;
     await deleteAmenityById(id);
   }
@@ -526,6 +550,9 @@ function bindEvents() {
   el("searchStaff")?.addEventListener("input", renderStaffFiltered);
   el("searchVisitors")?.addEventListener("input", renderVisitorsFiltered);
   el("searchAmenities")?.addEventListener("input", renderAmenitiesFiltered);
+
+  el("confirmCancelBtn")?.addEventListener("click", () => closeConfirm(false));
+  el("confirmOkBtn")?.addEventListener("click", () => closeConfirm(true));
 
   document.addEventListener("click", (event) => {
     const target = event.target;
